@@ -1,0 +1,69 @@
+@import url('https://fonts.googleapis.com/css2?family=Calistoga&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Calistoga', serif;
+
+  /* Natural, academic palette: Deep Green, Cream, Clay */
+  --background: 40 33% 98%;      /* #FAF9F6 - Warm off-white */
+  --foreground: 160 6% 20%;      /* #303633 - Soft charcoal */
+  
+  --card: 0 0% 100%;             /* White */
+  --card-foreground: 160 6% 20%;
+  
+  --popover: 0 0% 100%;
+  --popover-foreground: 160 6% 20%;
+  
+  --primary: 146 38% 30%;        /* #2F6A4F - Academic Green */
+  --primary-foreground: 36 33% 97%;
+  
+  --secondary: 32 31% 92%;       /* #EFE9E2 - Beige/Sand */
+  --secondary-foreground: 24 10% 30%;
+  
+  --muted: 32 31% 92%;
+  --muted-foreground: 24 10% 45%;
+  
+  --accent: 28 45% 75%;          /* #E0B496 - Clay/Terracotta light */
+  --accent-foreground: 24 20% 25%;
+  
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+
+  --border: 30 15% 90%;
+  --input: 30 15% 90%;
+  --ring: 146 38% 30%;
+  
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Custom Utilities */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .glass-panel {
+    @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-xl;
+  }
+  
+  .hover-card-lift {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-lg;
+  }
+}
